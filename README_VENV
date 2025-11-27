@@ -1,0 +1,79 @@
+# Python 虚拟环境使用指南
+
+## 概述
+本项目已配置了 Python 虚拟环境来隔离项目依赖，避免与系统 Python 环境产生冲突。
+
+## 虚拟环境使用方法
+
+### 1. 激活虚拟环境
+```bash
+# macOS/Linux
+source venv/bin/activate
+
+# Windows
+venv\\Scripts\\activate
+```
+
+激活后，你的命令行提示符会显示 `(venv)` 前缀，表示已成功激活。
+
+### 2. 在虚拟环境中安装依赖
+```bash
+# 安装 requirements.txt 中的依赖
+pip install -r requirements.txt
+
+# 安装单个包
+pip install pygame
+
+# 查看已安装的包
+pip list
+
+# 生成依赖文件（用于分享项目时）
+pip freeze > requirements.txt
+```
+
+### 3. 运行 Python 脚本/游戏
+```bash
+# 确保虚拟环境已激活，然后运行
+python main.py  # 或你的游戏主文件
+```
+
+### 4. 退出虚拟环境
+```bash
+deactivate
+```
+
+## 项目文件结构
+```
+alien_invasion/
+├── venv/                 # Python 虚拟环境（已忽略）
+├── .gitignore           # Git 忽略规则
+├── requirements.txt     # 依赖管理文件
+├── setup_git_plan.md    # 项目设置计划
+├── README_VENV.md       # 本文档
+└── Python编程_从入门到实践_第3版_美_埃里克_马瑟斯_E_Z_Library.pdf  # PDF 文件（已忽略）
+```
+
+## 开发建议
+
+### VS Code 用户
+1. 打开 VS Code
+2. 按 `Cmd+Shift+P` (macOS) 或 `Ctrl+Shift+P` (Windows/Linux)
+3. 输入 "Python: Select Interpreter"
+4. 选择 `venv/bin/python` 作为解释器
+
+### PyCharm 用户
+1. 打开项目
+2. 进入 File → Settings → Project → Python Interpreter
+3. 点击 "Add Interpreter" → "System Interpreter"
+4. 选择 `venv/bin/python` 路径
+
+## 常见问题
+
+**Q: 如何更新项目依赖？**
+A: 在虚拟环境中使用 `pip install <package>` 安装新包，然后运行 `pip freeze > requirements.txt` 更新依赖文件。
+
+**Q: 虚拟环境需要重新创建吗？**
+A: 通常不需要。如果需要重新创建，删除 `venv` 文件夹后重新运行 `python3 -m venv venv` 即可。
+
+**Q: 其他开发者如何设置环境？**
+A: 他们只需要运行 `python3 -m venv venv` 创建虚拟环境，然后 `pip install -r requirements.txt` 安装依赖。
