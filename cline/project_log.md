@@ -88,6 +88,25 @@ alien_invasion/
 
 **最终状态**: cline 文件夹从 8 个文件精简为 5 个文件（4个主题文档 + 1个整理方案）
 
+### 2025/11/28 上午2:12 - 清理旧文档
+**提交信息**: "docs: 清理 cline 文件夹旧文档并更新项目日志"  
+**提交哈希**: c7689b1
+
+**变更内容**:
+- 从 Git 仓库中移除 7 个已整理的旧文档：
+  - analysis_log.md
+  - git_status_analysis.md
+  - image_resize_task.md
+  - keyword.md
+  - png_to_bmp_conversion.md
+  - practical_background_solution.md
+  - setup_git_plan.md
+- 更新 project_log.md 记录整理历程
+
+**统计**: 8 个文件变更，22 行新增，234 行删除
+
+**最终状态**: 工作区干净，cline 文件夹保持 5 个整理后的文档
+
 ---
 
-*最后更新: 2025/11/28 上午2:09*
+*最后更新: 2025/11/28 上午2:13*
