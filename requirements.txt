@@ -1,14 +1,9 @@
 # Python 游戏项目依赖管理文件
-# 使用此文件来管理项目的第三方库依赖
-# 
-# 安装依赖：
-# pip install -r requirements.txt
-#
-# 生成依赖文件：
-# pip freeze > requirements.txt
 
-# 游戏开发常用库（根据实际需要添加）
-# pygame  # 如果是 pygame 游戏项目
+# 核心游戏开发依赖
+pygame==2.6.1
+
+# 其他常用的游戏开发相关库（根据需要取消注释）
 # numpy   # 数值计算
 # pillow  # 图片处理
 # requests # 网络请求
@@ -21,4 +16,8 @@
 # flake8        # 代码检查
 # pylint        # 代码质量检查
 
-# 在这里添加你游戏项目需要的具体依赖...
+# 安装命令：
+# pip install -r requirements.txt
+#
+# 生成依赖文件：
+# pip freeze > requirements.txt
