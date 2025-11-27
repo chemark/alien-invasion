@@ -17,6 +17,24 @@ Thumbs.db
 *.swo
 *~
 
+# Python 虚拟环境
+venv/
+env/
+ENV/
+.env/
+
+# Python 缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境激活脚本（可选忽略）
+activate
+activate.csh
+activate.fish
+activate_this.py
+
 # 临时文件和日志
 *.log
 *.tmp
