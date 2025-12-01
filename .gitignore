@@ -39,3 +39,4 @@ activate_this.py
 *.log
 *.tmp
 *.temp
+cline/
