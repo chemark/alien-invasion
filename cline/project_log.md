@@ -13,11 +13,11 @@
 - [x] 进行初始提交
 - [x] 验证 git 状态
 
-### Python 虚拟环境设置 (待完成)
-- [ ] 创建 Python 虚拟环境
-- [ ] 更新 .gitignore 忽略虚拟环境目录
-- [ ] 创建 requirements.txt 依赖管理文件
-- [ ] 提供虚拟环境使用指导
+### Python 虚拟环境设置 (已完成)
+- [x] 创建 Python 虚拟环境
+- [x] 更新 .gitignore 忽略虚拟环境目录
+- [x] 创建 requirements.txt 依赖管理文件
+- [x] 提供虚拟环境使用指导
 
 ### 注意事项
 - 当前文件夹包含一个 PDF 文件：Python编程_从入门到实践_第3版_美_埃里克_马瑟斯_E_Z_Library.pdf
@@ -107,6 +107,44 @@ alien_invasion/
 
 **最终状态**: 工作区干净，cline 文件夹保持 5 个整理后的文档
 
+### 2025/12/4 - 解决 pygame 与 Python 3.14 兼容性问题
+**问题描述**:
+```
+ImportError: cannot import name 'Font' from partially initialized module 'pygame.font' 
+(most likely due to a circular import)
+```
+
+**根本原因**:
+- pygame 2.6.1 不支持 Python 3.14.0
+- VS Code 默认使用系统 Python 3.14 创建虚拟环境
+- `button.py` 中 `import pygame.font` 在模块加载时立即执行，而此时 `pygame.init()` 还未调用
+
+**解决方案**:
+1. 检查系统 Python 版本：发现有 Python 3.13 可用
+2. 删除旧虚拟环境：`rm -rf venv`
+3. 使用 Python 3.13 创建新虚拟环境：`/usr/local/bin/python3.13 -m venv venv`
+4. 安装 pygame：`./venv/bin/pip install pygame`
+5. 配置 Pylance 环境识别虚拟环境中的 pygame 包
+
+**最终结果**:
+- ✅ 游戏正常启动和运行
+- ✅ 所有导入错误消除
+- ✅ VS Code IDE 中的红色错误提示消失
+- ✅ pygame 字体和所有功能正常工作
+
+**环境配置**:
+| 项目 | 详情 |
+|------|------|
+| Python 版本 | 3.13.2 |
+| pygame 版本 | 2.6.1 |
+| 虚拟环境路径 | `./venv/bin/python` |
+| 执行命令 | `./venv/bin/python alien_invasion.py` |
+
+**关键步骤**:
+- 虚拟环境设置标记为已完成 ✓
+- requirements.txt 包含 pygame 依赖
+- Pylance Python 环境已配置为虚拟环境
+
 ---
 
-*最后更新: 2025/11/28 上午2:13*
+*最后更新: 2025/12/4*
