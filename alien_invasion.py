@@ -35,7 +35,7 @@ class AlienInvasion:
         self._create_fleet()
 
         # 设置背景色
-        self.bg_color = (230, 2300, 230)
+        self.bg_color = (230, 230, 230)
 
         # 游戏刚启动时处于非活动状态
         self.game_active = False
